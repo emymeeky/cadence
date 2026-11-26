@@ -1,9 +1,11 @@
 # Cadence — Privacy Policy
 
-_Last updated: 30 October 2026_
+_Last updated: 26 November 2026_
 
 Cadence is a Chrome extension that queues prompts into Google Flow, saves each result with an
-ordered file name, and turns your voice over and those images into a video in its Studio. You sign in with Google to use it; the one record that keeps is described below.
+ordered file name, and turns a voice over and pictures (generated images, or your own footage)
+into a video in its Studio. You sign in with Google to use it; the account record that keeps is
+described below.
 
 This policy describes everything the extension stores and everything it causes to leave your
 computer. It is written against what the code actually does.
@@ -12,11 +14,14 @@ computer. It is written against what the code actually does.
 
 - **Your settings** — generation, pacing, saving, language and theme choices. Stored with
   Chrome's local extension storage. Not synced.
-- **Your prompts and Audio to video plan** — the text you paste into the Queue (prompts, your
-  production script and the plan), so it is still there next time you open the panel.
+- **Your prompts and plans** — the text you paste into the Queue (prompts, your production
+  script and the plan), so it is still there next time you open the panel.
 - **Your voice over recording** — the audio file you add in Audio to video, kept in the
   extension's own browser database (IndexedDB) so it can be transcribed and loaded into the
   Studio, until you replace it.
+- **Your footage** — in a Narrate over footage project, the videos, pictures and recordings you
+  add as sources, with their trims, descriptions, transcripts and visual notes, kept in the
+  extension's browser database and local storage.
 - **Your character images** — the character images or character sheets you add on the
   Character tab and their tags. The images are kept in the extension's browser database; the
   tags in local storage.
@@ -30,7 +35,7 @@ computer. It is written against what the code actually does.
 - **Studio preferences and edits** — the look, voice over volume, subtitle style, export
   quality, and per-image changes you make (motion, transition, start time), keyed by the
   project title.
-- **Your videos in progress** — each Flow project's plan, transcript and settings, listed in the
+- **Your videos in progress** — each project's plan, transcript and settings, listed in the
   video picker so you can switch between them.
 - **A subtitle font**, if you upload one in the Studio, kept in the extension's browser
   database so it is there next time.
@@ -38,17 +43,62 @@ computer. It is written against what the code actually does.
   your runs are saved in, Chrome gives the Studio access to that folder, and Cadence keeps that
   permission in its browser database so you don't have to choose it every time. Chrome may ask
   you to confirm it again after a restart.
+- **A device id** — a random id for this Chrome profile, used to keep an account on one device
+  at a time (see "Google sign-in"). It is kept in local extension storage and in a cookie on
+  labs.google (Flow's own site), so reinstalling Cadence in the same Chrome profile counts as the
+  same device. Like any cookie on that site, Chrome sends it along with your requests to
+  labs.google; it holds only the random id.
 
-**Voice over transcription** happens on your computer too. The recording you add in Audio to
-video is decoded and transcribed inside the extension by a speech model (Whisper) running on your
-own graphics card or processor; the audio is never uploaded. The first time you transcribe,
-Cadence downloads the model's weight files (about 200 MB) from Hugging Face (huggingface.co) and
-your browser keeps them for next time. That download is an ordinary file request: it tells
-Hugging Face your IP address and that the model was fetched, and sends nothing of yours. The
-transcript is saved in local extension storage with your plan, and beside your images as
+Files you open in the Studio (images, audio, plan, transcript), and the files in a run folder
+you let it open, are read inside that browser tab only and are not uploaded by the Studio. The
+videos and subtitle files the Studio exports are rendered on your computer by Chrome's own
+encoder and saved to Downloads or the folder you chose.
+
+None of this is readable by us. All of it is removed when you uninstall the extension.
+
+## Transcription
+
+Cadence turns your voice over (and, in Narrate over footage, the sound of your sources) into
+text with word timings. Depending on your account and device it does this in one of two ways:
+
+- **On Cadence's server (the default for Pro accounts).** The recording is cut into pieces of a
+  few minutes, converted to plain 16 kHz mono audio, and each piece is sent with your sign-in to
+  Cadence's server (a Supabase Edge Function), which passes it to **Groq**'s speech-to-text API
+  (Whisper) on Cadence's key and returns the words and their timings. Cadence's server does not
+  store the audio or the words. Groq handles the requests under its own terms and privacy
+  policy. To enforce the daily allowance, the server stores, per account and per day, the
+  seconds of audio transcribed, and on the trial a random id for each recording transcribed (the
+  trial allows two).
+- **On your computer.** The recording is transcribed inside the extension by a speech model
+  (Whisper) running on your own graphics card or processor, and the audio is never uploaded.
+  The first time, Cadence downloads the model's weight files (about 200 MB) from Hugging Face
+  (huggingface.co) and your browser keeps them for next time. That download is an ordinary file
+  request: it tells Hugging Face your IP address and that the model was fetched, and sends
+  nothing of yours. Free accounts, and devices set to transcribe locally, use this way.
+
+The transcript is saved in local extension storage with your project, and beside your images as
 transcript.srt when a run saves them.
 
-## Writing the plan with Gemini (optional)
+## Prompts for AI, built on Cadence's server
+
+Cadence writes the prompts you give an AI (the plan prompt, and in Narrate over footage the
+script, edit style and visual notes prompts) on Cadence's server. When a prompt is needed, the
+panel sends the settings and material it is built from to Cadence's server with your sign-in,
+and gets the prompt text back. That material is:
+
+- for a plan: your voice over's transcript, your production script if you gave one, your plan
+  settings (art style, timing, title, effects, edit style) and the tags and names of your
+  characters;
+- in Narrate over footage: each source's tag, file name, description, trim and length, its
+  transcript with word timings, its visual notes and the things marked in it, your production
+  script, and your instructions and saved edit style;
+- for an edit style: the names or links of your sample videos.
+
+The server builds the text and returns it; it does not store any of it. The prompt then goes
+where you send it: copied, pasted into an AI chat you pick, or sent to Gemini on your own key
+(both below).
+
+## Writing with Gemini on your own key (optional)
 
 Audio to video can have Google's Gemini write the production script and image plan for you, on
 your own Gemini API key from Google AI Studio. This is off until you add a key, and the
@@ -57,11 +107,10 @@ copy-and-paste prompt keeps working without one.
 - **Your key** is kept in Chrome's local extension storage on this computer. It is sent only to
   Google, with each Gemini request, and never to us. Remove it from the Gemini key section at
   any time.
-- **When you press "Write the plan with Gemini"**, Cadence sends the plan prompt straight from
-  your browser to Google's Gemini API (generativelanguage.googleapis.com). The prompt holds
-  your voice over's transcript, your production script if you gave one, and your plan settings
-  (art style, timing, title). The reply is shown in the plan box and saved locally like a
-  pasted plan. Nothing passes through any server of ours.
+- **When you press "Write the plan with Gemini"**, Cadence first gets the plan prompt from
+  Cadence's server (above), then sends it straight from your browser to Google's Gemini API
+  (generativelanguage.googleapis.com). The reply is shown in the plan box and saved locally like
+  a pasted plan. The Gemini request itself doesn't pass through Cadence's server.
 - Google handles these requests under its own Gemini API terms and privacy policy. On Gemini's
   free tier, Google may use what is sent to improve its products; on a paid key it does not.
   If you'd rather not send the transcript to Google, copy the prompt into an AI chat of your
@@ -69,12 +118,66 @@ copy-and-paste prompt keeps working without one.
 - Chrome asks your permission for Cadence to reach generativelanguage.googleapis.com the first
   time you save a key, and the permission is given back when you remove it.
 
-Files you open in the Studio (images, audio, plan, transcript), and the files in a run folder
-you let it open, are read inside that browser tab only. They are never uploaded anywhere, and
-the videos and subtitle files the Studio exports are rendered on your computer by Chrome's own
-encoder and saved to Downloads or the folder you chose.
+## AI chats you pick (ChatGPT, Claude, Gemini)
 
-None of this is readable by us. All of it is removed when you uninstall the extension.
+When you choose an AI chat to write a plan, a script, an edit style or visual notes, Cadence
+opens that chat (chatgpt.com, claude.ai or gemini.google.com) in a new tab, in your own account
+there, and pastes the prompt into its message box. The prompt is also put on your clipboard.
+
+- In Narrate over footage, when you ask the chat to watch your footage or your sample videos,
+  Cadence also **attaches those files** to the message (up to 500 MB each); larger files are left
+  for you to drag in yourself.
+- Cadence then **reads the chat's reply** on that page (the newest reply, and code blocks on the
+  page if the reply is in one), so it can fill the plan, script, style or notes in for you. It
+  reads only the tab it opened, not your other conversations, and passes only the reply on.
+- Chrome asks your permission for each chat site the first time you pick it.
+
+What you send this way is handled by that company under its own terms and privacy policy,
+exactly as if you had pasted or attached it yourself.
+
+## Text to video voice overs
+
+In a Text to video project, the script you write is turned into a voice over by Google's Gemini
+text-to-speech, through Cadence's own server, on Cadence's API key. You don't need a key of your
+own.
+
+- **When you press "Generate voice over"**, the script is sent from your browser to Cadence's
+  server with your sign-in, in pieces of about a minute, along with the voice, delivery and pace
+  you picked. The server forwards each piece to Google's Gemini API and returns the audio. Cadence's
+  server doesn't store the script or the audio. Google handles the requests under its own Gemini
+  API terms and privacy policy.
+- **Usage.** To enforce the daily allowance (20 minutes on the trial, 60 minutes on Pro), the
+  server stores, per account and per day, how many seconds of speech were generated and how many
+  requests were made. It does not store the script or the audio.
+- **Voice samples** played from the voice list are the same short sentence for everyone and are
+  cached on the server; they contain nothing of yours.
+- The finished voice over is saved in the extension's browser database and transcribed exactly
+  like a recording you choose (see above).
+
+## Rewording prompts Flow blocked
+
+When Flow refuses some prompts for its content policy and you ask Cadence to reword them (or to
+put your characters' tags into a plan's prompts, or to draft your script instructions), the
+prompts involved, the narration they illustrate, their scene descriptions, and for script
+instructions your sources' descriptions, transcripts and visual notes, are sent with your sign-in
+to Cadence's server, which asks Google's Gemini API on Cadence's key and returns the new text.
+Nothing of it is stored. To enforce the daily allowance the server stores, per account and per
+day, how many prompts were reworded.
+
+## Archive and stock pictures
+
+When a plan asks for real pictures, Cadence searches for them with the plan's search words:
+
+- **Archive photos** are searched straight from your browser on Wikimedia Commons
+  (commons.wikimedia.org), and the chosen files are downloaded from there.
+- **Stock photos and videos** are searched through Cadence's server, which asks **Pexels** on
+  Cadence's key. The search words and the results are cached on the server for a day and shared
+  by everyone (with no account attached), and the server stores, per account and per day, how
+  many searches missed the cache. The chosen files are downloaded from Pexels.
+- **A picture from Google Images**, in the Studio: Cadence opens Google Images on the beat's
+  words in a new tab and adds a "Use this picture in Cadence" button to it. When you press it,
+  Cadence downloads that picture from the site that hosts it and puts it on the beat. For that
+  download, Chrome asks your permission for Cadence to reach websites, once.
 
 ## Google sign-in
 
@@ -83,19 +186,35 @@ which is hosted on Supabase. Cadence then keeps one record about you in that dat
 
 - your Google account's email address, name and profile picture link
 - your approximate country (a two-letter code such as NG or US), worked out on your computer from
-  its time-zone setting each time Cadence opens; no IP address is collected or stored
+  its time-zone setting each time Cadence opens
 - your plan (free or pro) and, for a paid plan, when it ends
 - if you subscribe to Cadence Pro, the subscription's status (on trial, active, cancelled…) and
   the customer and subscription ids Lemon Squeezy gives it
 - when you first signed in and when you last opened Cadence while signed in
+- the device id of the device the account is used on (an account works on one device at a time)
+  and when it last moved to another device, to limit moves to three in 30 days
+- how this copy of Cadence was installed (from the Chrome Web Store or loaded another way) and
+  its version, and the id of the extension that last called Cadence's server features
+- if you use Invite a friend: your invite code, who invited you and when, and the free months
+  earned
+
+The sign-in service (Supabase Auth) also logs, for each sign-in and session, the IP address and
+browser it came from, as part of running and securing the sign-in. Cadence doesn't read these
+for anything else, and the country above doesn't come from them.
 
 Your sign-in session (access and refresh tokens issued by that service) is kept in Chrome's
 local extension storage so you stay signed in. Cadence never sees your Google password.
 
-Nothing else goes to the account service (your Gemini key and plan requests go only to Google,
-as described above): your prompts, character images, voice over, plans,
-Studio files, exported videos and run history stay on your device as described above. Sign out from the
-account menu in the panel at any time.
+Your prompts, character images, voice over recordings (unless transcribed on the server, above),
+footage files, plans, Studio files, exported videos and run history are not sent to the account
+service. Sign out from the account menu in the panel at any time.
+
+## Account suspension
+
+Accounts that break Cadence's terms, including accounts using a copy of Cadence that was not
+installed from the Chrome Web Store, may be suspended. A suspended account's email address is
+kept on a list of suspended addresses so it can't sign in again, and stays on that list even if
+the account record is deleted.
 
 ## Cadence Pro payments
 
@@ -112,6 +231,12 @@ cancelled, expired), Lemon Squeezy tells Cadence's account service, which update
 fields listed above. You can manage or cancel the subscription from the account menu, which
 opens Lemon Squeezy's customer portal.
 
+**Invite a friend.** If a friend enters your invite code and later pays for Pro, you both get a
+free month. Cadence records which account invited which, and each free month given (with the
+Lemon Squeezy invoice it came from); while a free month is in force, Cadence asks Lemon Squeezy
+to pause the paid subscription. Creators who join Cadence's affiliate program do so on Lemon
+Squeezy, under its terms.
+
 ## What happens in Google Flow
 
 Cadence works inside the Google Flow tab you have open (flow.google.com or labs.google), in
@@ -124,17 +249,17 @@ your own Google account, the same way you would by hand:
   them to the prompts that mention them, only when you use character references.
 - It **reads the Flow page** to see which results have finished or failed, and their
   download links.
-- When your Audio to video plan has **video clips**, it switches Flow to Video → Frames once the
-  images are saved, puts each clip beat's own image in Flow's Start frame, and sends that beat's
-  motion prompt. Before that it **reads your Flow credit balance** from Flow's account panel and
-  the cost Flow shows for a clip, so it makes only the clips your credits cover. The balance is
-  only shown in the panel's activity log; it is not stored or sent anywhere.
+- When your plan has **video clips**, it switches Flow to Video → Frames once the images are
+  saved, puts each clip beat's own image in Flow's Start frame, and sends that beat's motion
+  prompt. Before that it **reads your Flow credit balance** from Flow's account panel and the
+  cost Flow shows for a clip, so it makes only the clips your credits cover. The balance is only
+  shown in the panel's activity log; it is not stored or sent anywhere.
 - When you ask the Studio to **generate missing images**, it sends those images' prompts to
   your Flow tab the same way, and if no Flow project is open it opens Flow and starts a new
   project in your account for them.
 
 What you send to Flow this way is handled by Google under Google's own terms and privacy
-policy, exactly as if you had typed or uploaded it yourself. Cadence sends it nowhere else.
+policy, exactly as if you had typed or uploaded it yourself.
 
 To press Flow's Generate button, which does not respond to simulated clicks, Cadence uses
 Chrome's debugger interface to send one real mouse click to that button. It attaches to the
@@ -160,6 +285,16 @@ tab. If you turn on "Zoom Flow out during runs" (off by default), or the Flow wi
 narrow for Flow's full layout, it also zooms that one tab out so Flow keeps every result loaded.
 All of these are undone when the run ends.
 
+## Contact us
+
+When you send an issue or a suggestion from the panel, Cadence's server emails it to the
+developer through **Resend** (resend.com), with your account's email as the reply address. It
+includes the message, any files you attach, and, only if you tick the box on an issue report,
+details to help fix it: your settings, the open project, the activity log and the versions.
+The message itself (not the attachments or details) is also kept with your account, with when
+it was sent, so nothing is lost if the email fails and so the number of messages a day can be
+limited.
+
 ## Reports that help keep Cadence working
 
 **When Google Flow changes.** Cadence relies on parts of Flow's page (the prompt box, the
@@ -169,33 +304,53 @@ are signed in, sends Cadence's account service a short report: which part was mi
 one-line description of the failure, and the Cadence version. At most one report per problem a
 day. It holds no account id, no prompts, images, file names or Flow project addresses.
 
-**Usage counts, on unless you switch them off.** Cadence shares anonymous counts of the steps you
-reach: installed, signed in, first run, images saved, Studio opened, video or Shorts exported,
-checkout opened, Gemini key added, clip saved. Each step is noted on your computer and sent once,
-as just the step's name, the Cadence version and your approximate country (from the time-zone
-setting, as above). No account id, install id, prompts, media or anything else. Switch "Share
-anonymous usage counts" off at any time at the bottom of the Settings tab; nothing further is
-sent.
+**Usage counts and run reports, on unless you switch them off.** Cadence shares anonymous counts
+of the steps you reach: installed, signed in, first run, images saved, Studio opened, video or
+Shorts exported, checkout opened, Gemini key added, clip saved, series steps, review request
+shown, review page opened, invite copied, invite redeemed. Each step is noted on your computer
+and sent once, as just the step's name, the Cadence version and your approximate country (from
+the time-zone setting, as above), with no account id or install id. Each finished run also sends
+a short run report: a random id made once for this installation (not your account or device id),
+the version and country, what kind of run it was, how it ended, whether it used Flow's Agent, and
+how many images it made and how many Flow flagged as unusual. No prompts, media or file names.
+Switch "Share anonymous usage counts" off at any time at the bottom of the Settings tab; nothing
+further of either is sent.
+
+**How you heard about Cadence, only if you answer.** The first time the side panel opens after
+installing, it asks how you heard about Cadence. If you pick an answer and press Send, Cadence
+sends that answer, anything you type in the optional box beside it (up to 120 characters), the
+Cadence version and your approximate country. No account id or install id. Skip sends nothing,
+and the question is not asked again.
 
 ## What is never collected
 
-Apart from the account record and the reports above, nothing is sent to us. There
-are no other analytics or usage statistics, no crash reporting, no advertising, and no third-party
-libraries that phone home. No passwords, and no card or payment details. No location beyond the country above (no IP address, GPS or city). No browsing history. The extension
-does not read any website other than Google Flow, and it contains no remotely loaded code.
-Gemini's reply is text that Cadence reads as a plan; it is never run as code.
+Apart from what this policy describes, nothing is sent to us. There are no other analytics, no
+crash reporting, no advertising, and no third-party libraries that phone home. No passwords, and
+no card or payment details. No location beyond the country above (no GPS or city, and the IP
+addresses in the sign-in service's logs aren't used to locate you). No browsing history. The
+extension reads no website other than Google Flow, except the pages you send it to: an AI chat's
+reply, and the Google Images tab it opens for you. It contains no remotely loaded code. Text that
+comes back from Cadence's server or from an AI (prompts, plans, scripts) is read as text and never
+run as code.
 
-Nothing is sold or rented. The only data shared with anyone is your account id and email,
-passed to Lemon Squeezy when you choose to upgrade, and, if you use Gemini, the plan prompt
-sent to Google on your own key, as described above. Nothing is used for any
-purpose other than running your Flow batches, building your videos, and your Pro subscription.
+Nothing is sold or rented. Data is shared only to provide the features you use, as described
+above: your account id and email with Lemon Squeezy when you upgrade; the plan prompt with Google
+if you use Gemini on your own key; Text to video scripts and prompts to reword with Google's
+Gemini API; recordings to transcribe with Groq; stock searches with Pexels; archive searches with
+Wikimedia Commons; messages you send us with Resend; and prompts and files you send to an AI chat
+with that chat's company. Nothing is used for any purpose other than running your Flow batches,
+building your videos, your account and your Pro subscription.
 
 ## Retention
 
 Everything Cadence keeps locally stays on your device until you clear it (the Queue, Character and Activity
 tabs each have a clear or remove control) or uninstall the extension. Files it downloads are
 yours and stay in your Downloads folder. The sign-in record is kept while you use Cadence with
-an account; email nwodochristian@gmail.com to have it deleted. Lemon Squeezy keeps its own
+an account; email nwodochristian@gmail.com to have it deleted. The daily usage counts (voice over
+seconds and requests, transcription seconds and trial recordings, reworded prompts, stock
+searches), invite rewards and your Contact us messages are kept with that record and deleted with
+it. The sign-in service keeps its logs for a limited time under Supabase's own retention. The list
+of suspended email addresses is kept until a suspension is lifted. Lemon Squeezy keeps its own
 records of any purchase for as long as the law requires it to.
 
 ## Changes
