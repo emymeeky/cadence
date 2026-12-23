@@ -1,9 +1,9 @@
 # Cadence — Privacy Policy
 
-_Last updated: 26 November 2026_
+_Last updated: 23 December 2026_
 
-Cadence is a Chrome extension that queues prompts into Google Flow, saves each result with an
-ordered file name, and turns a voice over and pictures (generated images, or your own footage)
+Cadence is a Chrome extension that queues prompts into Google Flow (and, for an AI movie, Grok if
+you choose it), saves each result with an ordered file name, and turns a voice over and pictures (generated images, or your own footage)
 into a video in its Studio. You sign in with Google to use it; the account record that keeps is
 described below.
 
@@ -22,8 +22,7 @@ computer. It is written against what the code actually does.
 - **Your footage** — in a Narrate over footage project, the videos, pictures and recordings you
   add as sources, with their trims, descriptions, transcripts and visual notes, kept in the
   extension's browser database and local storage.
-- **Your character images** — the character images or character sheets you add on the
-  Character tab and their tags. The images are kept in the extension's browser database; the
+- **Your character images** — the character images or character sheets you add, and their tags. The images are kept in the extension's browser database; the
   tags in local storage.
 - **A record of the last run** — which prompts were sent, which images are ready, failed or
   saved, and an activity log, so the panel can show progress after it is reopened.
@@ -59,7 +58,7 @@ None of this is readable by us. All of it is removed when you uninstall the exte
 ## Transcription
 
 Cadence turns your voice over (and, in Narrate over footage, the sound of your sources) into
-text with word timings. Depending on your account and device it does this in one of two ways:
+text with word timings. Depending on your account, your device and what you choose, it does this in one of three ways:
 
 - **On Cadence's server (the default for Pro accounts).** The recording is cut into pieces of a
   few minutes, converted to plain 16 kHz mono audio, and each piece is sent with your sign-in to
@@ -69,6 +68,11 @@ text with word timings. Depending on your account and device it does this in one
   policy. To enforce the daily allowance, the server stores, per account and per day, the
   seconds of audio transcribed, and on the trial a random id for each recording transcribed (the
   trial allows two).
+- **On your own Groq key (optional).** If you add a Groq API key, the same pieces go straight from
+  your browser to Groq (api.groq.com) on your own Groq account, not through Cadence's server. The
+  key is kept in Chrome's local extension storage on this computer and is sent only to Groq; you
+  can remove it where you added it. Chrome asks your permission for Cadence to reach
+  api.groq.com first.
 - **On your computer.** The recording is transcribed inside the extension by a speech model
   (Whisper) running on your own graphics card or processor, and the audio is never uploaded.
   The first time, Cadence downloads the model's weight files (about 200 MB) from Hugging Face
@@ -263,14 +267,41 @@ policy, exactly as if you had typed or uploaded it yourself.
 
 To press Flow's Generate button, which does not respond to simulated clicks, Cadence uses
 Chrome's debugger interface to send one real mouse click to that button. It attaches to the
-Flow tab only for that click and detaches immediately; Chrome shows a "Cadence started
-debugging this browser" notice while it does. It is not used to read pages, network traffic
-or any other tab.
+Flow tab only for that click and detaches immediately. When it makes characters in Flow's
+Characters tab, it also uses the debugger to keep the Flow page acting as the focused window while
+a character is saved, because Flow only saves the name and description then. Chrome shows a
+"Cadence started debugging this browser" notice while it is attached. If another extension has a
+frame of its own in the Flow page, which stops Chrome from attaching, Cadence takes that frame out
+of the page for that moment and puts it back. The debugger is not used to read pages, network
+traffic or any other tab.
+
+## What happens in Grok (optional)
+
+In an AI movie automator project you can choose to make the pictures, the clips or both on Grok
+(grok.com, run by xAI) instead of Google Flow, or to remake there the clips Flow refused. Cadence
+does nothing on Grok unless you choose it, and Chrome asks your permission for grok.com the first
+time. Cadence then works inside a Grok Imagine tab, in your own Grok account:
+
+- It **types the prompts** for your pictures and shots into Grok's prompt box, **sets the options**
+  (picture or video, resolution, length, aspect ratio) and presses the button to make them.
+- It **uploads the pictures a prompt is made from**: your character, place and prop pictures, and a
+  shot's opening still.
+- It **adds your characters to Grok as References**: each one's picture, name and description, with
+  one of Grok's own voices. They stay in your Grok account until you delete them there.
+- It **reads the Grok Imagine page and asks Grok for your account's list of References and your most
+  recent Imagine conversations** (their ids and times), so it doesn't add a character twice and can
+  find the result of the prompt it just sent. It then reads that one conversation for the finished
+  file or Grok's error. None of this is sent to us.
+- It **downloads the finished pictures and clips** from Grok to your computer.
+
+When you play a sample of a Grok voice in the panel, the sample is loaded from xAI's server
+(app-media.x.ai). What you send to Grok is handled by xAI under its own terms and privacy policy,
+exactly as if you had typed or uploaded it yourself.
 
 ## Downloads
 
-Finished images and videos are saved to your Downloads folder through Chrome's downloader,
-from Google's servers, with your existing Google session — the same request Flow makes when you
+Finished images and videos are saved to your Downloads folder through Chrome's downloader. Those
+made in Flow come from Google's servers, with your existing Google session — the same request Flow makes when you
 press its own download button. When Cadence asks Flow for an upscaled version, Flow starts the
 download and Cadence gives the file its ordered name. Cadence only renames downloads that come
 from Flow while it is waiting for one; your other downloads are left untouched.
@@ -305,12 +336,14 @@ one-line description of the failure, and the Cadence version. At most one report
 day. It holds no account id, no prompts, images, file names or Flow project addresses.
 
 **Usage counts and run reports, on unless you switch them off.** Cadence shares anonymous counts
-of the steps you reach: installed, signed in, first run, images saved, Studio opened, video or
-Shorts exported, checkout opened, Gemini key added, clip saved, series steps, review request
-shown, review page opened, invite copied, invite redeemed. Each step is noted on your computer
-and sent once, as just the step's name, the Cadence version and your approximate country (from
-the time-zone setting, as above), with no account id or install id. Each finished run also sends
-a short run report: a random id made once for this installation (not your account or device id),
+of the steps you reach and the features you use: installed, signed in, checkout opened, Gemini
+key added, review request shown, review page opened and invite redeemed are each sent once; each
+feature (a project type made, run or exported, a Studio feature in an exported video, and the
+like) is sent at most once a day. Each is sent as just the step's name, the Cadence version, your
+approximate country (from the time-zone setting, as above) and a random id made once for this
+installation (not your account or device id, and never linked to your account), so Cadence can
+count how many installations use a feature each day. Each finished run also sends
+a short run report: the same random installation id,
 the version and country, what kind of run it was, how it ended, whether it used Flow's Agent, and
 how many images it made and how many Flow flagged as unusual. No prompts, media or file names.
 Switch "Share anonymous usage counts" off at any time at the bottom of the Settings tab; nothing
@@ -328,17 +361,18 @@ Apart from what this policy describes, nothing is sent to us. There are no other
 crash reporting, no advertising, and no third-party libraries that phone home. No passwords, and
 no card or payment details. No location beyond the country above (no GPS or city, and the IP
 addresses in the sign-in service's logs aren't used to locate you). No browsing history. The
-extension reads no website other than Google Flow, except the pages you send it to: an AI chat's
-reply, and the Google Images tab it opens for you. It contains no remotely loaded code. Text that
+extension reads no website other than Google Flow, except the pages you send it to: Grok Imagine if
+you choose to make a movie there, an AI chat's reply, and the Google Images tab it opens for you. It contains no remotely loaded code. Text that
 comes back from Cadence's server or from an AI (prompts, plans, scripts) is read as text and never
 run as code.
 
 Nothing is sold or rented. Data is shared only to provide the features you use, as described
 above: your account id and email with Lemon Squeezy when you upgrade; the plan prompt with Google
 if you use Gemini on your own key; Text to video scripts and prompts to reword with Google's
-Gemini API; recordings to transcribe with Groq; stock searches with Pexels; archive searches with
+Gemini API; recordings to transcribe with Groq; an AI movie's prompts, pictures and characters with xAI if
+you make it on Grok; stock searches with Pexels; archive searches with
 Wikimedia Commons; messages you send us with Resend; and prompts and files you send to an AI chat
-with that chat's company. Nothing is used for any purpose other than running your Flow batches,
+with that chat's company. Nothing is used for any purpose other than running your Flow and Grok batches,
 building your videos, your account and your Pro subscription.
 
 ## Retention
