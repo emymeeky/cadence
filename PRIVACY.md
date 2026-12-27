@@ -1,6 +1,6 @@
 # Cadence — Privacy Policy
 
-_Last updated: 23 December 2026_
+_Last updated: 27 December 2026_
 
 Cadence is a Chrome extension that queues prompts into Google Flow (and, for an AI movie, Grok if
 you choose it), saves each result with an ordered file name, and turns a voice over and pictures (generated images, or your own footage)
@@ -96,11 +96,23 @@ and gets the prompt text back. That material is:
 - in Narrate over footage: each source's tag, file name, description, trim and length, its
   transcript with word timings, its visual notes and the things marked in it, your production
   script, and your instructions and saved edit style;
-- for an edit style: the names or links of your sample videos.
+- for an edit style: the names or links of your sample videos;
+- in AI movie automator: your script, your movie settings (art style, frame, pacing) and the
+  characters, places and props you confirmed.
 
-The server builds the text and returns it; it does not store any of it. The prompt then goes
-where you send it: copied, pasted into an AI chat you pick, or sent to Gemini on your own key
-(both below).
+The server builds the text and returns it; it does not store any of it. In AI movie automator the
+server also keeps, with your account, the days on which you asked for a movie prompt, so Cadence
+can see which accounts use that feature. It keeps only the date, not your script or the prompt.
+The prompt then goes where you send it: copied, pasted into an AI chat you pick, or sent to
+Gemini on your own key (both below). A movie's list of characters, places and props is the
+exception: Cadence's server normally has Google's Gemini API write it, on Cadence's key.
+
+## Stickers, effects, sounds and music
+
+The Studio's stickers, visual effects, transitions, sound effects and music come from Cadence's
+server. When they are needed, Cadence asks for them with your sign-in and keeps a copy in the
+extension's browser database, so each file is downloaded once. Nothing from your project is sent.
+The server keeps how many files your account asked for each day, to stop the library being copied.
 
 ## Writing with Gemini on your own key (optional)
 
@@ -199,6 +211,7 @@ which is hosted on Supabase. Cadence then keeps one record about you in that dat
   and when it last moved to another device, to limit moves to three in 30 days
 - how this copy of Cadence was installed (from the Chrome Web Store or loaded another way) and
   its version, and the id of the extension that last called Cadence's server features
+- the days on which you used AI movie automator (the dates only)
 - if you use Invite a friend: your invite code, who invited you and when, and the free months
   earned
 
@@ -347,7 +360,8 @@ a short run report: the same random installation id,
 the version and country, what kind of run it was, how it ended, whether it used Flow's Agent, and
 how many images it made and how many Flow flagged as unusual. No prompts, media or file names.
 Switch "Share anonymous usage counts" off at any time at the bottom of the Settings tab; nothing
-further of either is sent.
+further of either is sent. The days on which your account used AI movie automator (above) are
+kept separately, with your account, and don't depend on this switch.
 
 **How you heard about Cadence, only if you answer.** The first time the side panel opens after
 installing, it asks how you heard about Cadence. If you pick an answer and press Send, Cadence
@@ -382,8 +396,8 @@ tabs each have a clear or remove control) or uninstall the extension. Files it d
 yours and stay in your Downloads folder. The sign-in record is kept while you use Cadence with
 an account; email nwodochristian@gmail.com to have it deleted. The daily usage counts (voice over
 seconds and requests, transcription seconds and trial recordings, reworded prompts, stock
-searches), invite rewards and your Contact us messages are kept with that record and deleted with
-it. The sign-in service keeps its logs for a limited time under Supabase's own retention. The list
+searches), the days you used AI movie automator, invite rewards and your Contact us messages are
+kept with that record and deleted with it. The sign-in service keeps its logs for a limited time under Supabase's own retention. The list
 of suspended email addresses is kept until a suspension is lifted. Lemon Squeezy keeps its own
 records of any purchase for as long as the law requires it to.
 
