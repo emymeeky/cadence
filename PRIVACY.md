@@ -1,6 +1,6 @@
 # Cadence — Privacy Policy
 
-_Last updated: 27 December 2026_
+_Last updated: 28 December 2026_
 
 Cadence is a Chrome extension that queues prompts into Google Flow (and, for an AI movie, Grok if
 you choose it), saves each result with an ordered file name, and turns a voice over and pictures (generated images, or your own footage)
@@ -248,6 +248,14 @@ cancelled, expired), Lemon Squeezy tells Cadence's account service, which update
 fields listed above. You can manage or cancel the subscription from the account menu, which
 opens Lemon Squeezy's customer portal.
 
+**Paying in naira.** Accounts in Nigeria can also pay for Pro in naira through Paystack
+(paystack.com), once for a set number of days. When you press the pay button, Cadence's server
+gives Paystack your email address and the amount, and opens Paystack's page. You pay there by bank
+transfer, card or USSD; Cadence never sees your card or bank details, and Paystack handles them
+under its own privacy policy (paystack.com/privacy). Cadence keeps a record of each payment: your
+account and email address, the plan, the amount, how it was paid, Paystack's payment number and
+the dates.
+
 **Invite a friend.** If a friend enters your invite code and later pays for Pro, you both get a
 free month. Cadence records which account invited which, and each free month given (with the
 Lemon Squeezy invoice it came from); while a free month is in force, Cadence asks Lemon Squeezy
@@ -381,7 +389,8 @@ comes back from Cadence's server or from an AI (prompts, plans, scripts) is read
 run as code.
 
 Nothing is sold or rented. Data is shared only to provide the features you use, as described
-above: your account id and email with Lemon Squeezy when you upgrade; the plan prompt with Google
+above: your account id and email with Lemon Squeezy when you upgrade (or your email with Paystack
+if you pay in naira); the plan prompt with Google
 if you use Gemini on your own key; Text to video scripts and prompts to reword with Google's
 Gemini API; recordings to transcribe with Groq; an AI movie's prompts, pictures and characters with xAI if
 you make it on Grok; stock searches with Pexels; archive searches with
