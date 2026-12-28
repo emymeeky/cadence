@@ -211,6 +211,8 @@ which is hosted on Supabase. Cadence then keeps one record about you in that dat
   and when it last moved to another device, to limit moves to three in 30 days
 - how this copy of Cadence was installed (from the Chrome Web Store or loaded another way) and
   its version, and the id of the extension that last called Cadence's server features
+- the extension id and version of each copy of Cadence that used the account in the last 90 days
+  and when, to spot edited copies
 - the days on which you used AI movie automator (the dates only)
 - if you use Invite a friend: your invite code, who invited you and when, and the free months
   earned
@@ -249,12 +251,24 @@ fields listed above. You can manage or cancel the subscription from the account 
 opens Lemon Squeezy's customer portal.
 
 **Paying in naira.** Accounts in Nigeria can also pay for Pro in naira through Paystack
-(paystack.com), once for a set number of days. When you press the pay button, Cadence's server
+(paystack.com), for a set number of days. When you press the pay button, Cadence's server
 gives Paystack your email address and the amount, and opens Paystack's page. You pay there by bank
 transfer, card or USSD; Cadence never sees your card or bank details, and Paystack handles them
 under its own privacy policy (paystack.com/privacy). Cadence keeps a record of each payment: your
 account and email address, the plan, the amount, how it was paid, Paystack's payment number and
 the dates.
+
+If you pay by card, Pro renews by itself, as the page says before you pay. For that, Paystack keeps
+your card and gives Cadence's server a code that can only charge that card for Cadence. Cadence
+keeps the code, the email address you paid with, the card's brand and its last four digits, never
+the full card number. "Turn off automatic renewal" in the account menu deletes them from Cadence
+and asks Paystack to forget the card. Bank transfers and USSD payments never renew.
+
+The 7-day free trial on a naira card starts with a small card check (₦50), which Cadence asks
+Paystack to give back at once. To keep it to one trial per person and per card, Cadence keeps your
+email address, the card's brand, its last four digits and a code from Paystack that identifies the
+card but can't charge it, also after the account is deleted. New trials are compared with these and
+with the card brand and last four digits of earlier Lemon Squeezy checkouts.
 
 **Invite a friend.** If a friend enters your invite code and later pays for Pro, you both get a
 free month. Cadence records which account invited which, and each free month given (with the
