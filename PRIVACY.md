@@ -270,6 +270,13 @@ email address, the card's brand, its last four digits and a code from Paystack t
 card but can't charge it, also after the account is deleted. New trials are compared with these and
 with the card brand and last four digits of earlier Lemon Squeezy checkouts.
 
+**Gift Cadence.** If you pay for Pro and gift some days of it, you give Cadence your friend's email
+address. Cadence keeps it with the gift (who sent it, how many days, its code, whether and when it was
+accepted and by which account) so that each person can have one gift, and emails the gift through
+Resend with your name and email address in it. Nothing else is sent to that address. If you accept a
+gift, the person who sent it can see that you accepted and when it ends. A friend who doesn't use
+Cadence can ask for their address to be deleted by email.
+
 **Invite a friend.** If a friend enters your invite code and later pays for Pro, you both get a
 free month. Cadence records which account invited which, and each free month given (with the
 Lemon Squeezy invoice it came from); while a free month is in force, Cadence asks Lemon Squeezy
@@ -372,7 +379,7 @@ day. It holds no account id, no prompts, images, file names or Flow project addr
 
 **Usage counts and run reports, on unless you switch them off.** Cadence shares anonymous counts
 of the steps you reach and the features you use: installed, signed in, checkout opened, Gemini
-key added, review request shown, review page opened and invite redeemed are each sent once; each
+key added, review request shown, review page opened, invite redeemed, free trial page seen and "Don't have a card?" pressed are each sent once; each
 feature (a project type made, run or exported, a Studio feature in an exported video, and the
 like) is sent at most once a day. Each is sent as just the step's name, the Cadence version, your
 approximate country (from the time-zone setting, as above) and a random id made once for this
@@ -381,8 +388,13 @@ count how many installations use a feature each day. Each finished run also send
 a short run report: the same random installation id,
 the version and country, what kind of run it was, how it ended, whether it used Flow's Agent, and
 how many images it made and how many Flow flagged as unusual. No prompts, media or file names.
+Each voice over made in Cadence is counted the same way: that it was made, and whether it was
+downloaded or turned into a video, with the same random installation id, a random id for that
+voice over, the voice service's model, whether voice credits or your own key paid for it, its
+length to the nearest 10 seconds, whether you had Pro, the kind of project, the day, the version
+and the country. Never the script, the voice, the audio or your account.
 Switch "Share anonymous usage counts" off at any time at the bottom of the Settings tab; nothing
-further of either is sent. The days on which your account used AI movie automator (above) are
+further of any of these is sent. The days on which your account used AI movie automator (above) are
 kept separately, with your account, and don't depend on this switch.
 
 **How you heard about Cadence, only if you answer.** The first time the side panel opens after
